@@ -206,6 +206,7 @@ func TestRootUsageFunc(t *testing.T) {
 		require.NoError(t, rootUsageFunc(&usageBuf, actionsCmd))
 		require.Equal(t, "Usage:  gh actions\n", usageBuf.String())
 
+		t.Setenv("GH_COBRA", "")
 		ios, _, _, errOut := iostreams.Test()
 		f := &cmdutil.Factory{
 			IOStreams: ios,
